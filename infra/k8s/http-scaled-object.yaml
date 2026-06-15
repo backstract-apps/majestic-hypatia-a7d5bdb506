@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: majestic-hypatia-a7d5bdb506-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-8916b0-coll-00faff3436b44524860a1715b618feb9/ # e.g. /infallible-naveen-... majestic-hypatia-a7d5bdb506/
+  scaleTargetRef:
+    name: majestic-hypatia-a7d5bdb506-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: majestic-hypatia-a7d5bdb506-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
